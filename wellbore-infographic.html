@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELLBORE™ Methodology - AI Transformation Framework</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #E67E22;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #E67E22, #F39C12, #E67E22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .methodology {
+            font-size: 24px;
+            font-weight: 400;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+        .tagline {
+            font-size: 16px;
+            color: #64748b;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .drill-icon {
+            font-size: 60px;
+            text-align: center;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(230, 126, 34, 0.5));
+        }
+        .steps-container {
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .letter-badge {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+        .connector {
+            width: 30px;
+            height: 4px;
+            flex-shrink: 0;
+        }
+        .content-card {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px 20px;
+            border-left: 4px solid;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .step-icon {
+            font-size: 28px;
+        }
+        .step-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .step-desc {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        .why-different {
+            background: rgba(230, 126, 34, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            border: 1px solid rgba(230, 126, 34, 0.3);
+        }
+        .why-title {
+            font-size: 20px;
+            color: #E67E22;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .why-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+        }
+        .why-icon {
+            font-size: 20px;
+        }
+        .deliverables {
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            text-align: center;
+        }
+        .deliverables-title {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .deliverables-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .deliverable-item {
+            background: rgba(255,255,255,0.08);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            color: #e2e8f0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .powered-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #E67E22, #F39C12);
+            padding: 2px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .powered-inner {
+            background: #1a1a2e;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+        .cta {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+        .contact {
+            font-size: 14px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="subtitle">THE OIL & GAS-SPECIFIC FRAMEWORK FOR AI TRANSFORMATION</div>
+            <h1 class="title">THE WELLBORE™</h1>
+            <h2 class="methodology">METHODOLOGY</h2>
+            <p class="tagline">Drill deeper. Transform smarter. Deliver results that generic consultants can't.</p>
+        </div>
+
+        <!-- Drill Icon -->
+        <div class="drill-icon">🛢️</div>
+
+        <!-- Steps -->
+        <div class="steps-container">
+            <!-- W -->
+            <div class="step">
+                <div class="letter-badge" style="background: linear-gradient(135deg, #E67E22, #E67E22aa); box-shadow: 0 4px 20px #E67E2266;">W</div>
+                <div class="connector" style="background: linear-gradient(90deg, #E67E22, transparent);"></div>
+                <div class="content-card" style="border-left-color: #E67E22;">
+                    <span class="step-icon">🔄</span>
+                    <div>
+                        <div class="step-title" style="color: #E67E22;">Workflow Mapping</div>
+                        <div class="step-desc">Map upstream value chain & decision points</div>
+                    </div>
+                </div>
+            </div>
+            <!-- E -->
+            <div class="step">
+                <div class="letter-badge" style="background: linear-gradient(135deg, #27AE60, #27AE60aa); box-shadow: 0 4px 20px #27AE6066;">E</div>
+                <div class="connector" style="background: linear-gradient(90deg, #27AE60, transparent);"></div>
+                <div class="content-card" style="border-left-color: #27AE60;">
+                    <span class="step-icon">🛡️</span>
+                    <div>
+                        <div class="step-title" style="color: #27AE60;">Environment & Safety</div>
+                        <div class="step-desc">HSE integration for every AI opportunity</div>
+                    </div>
+                </div>
+            </div>
+            <!-- L -->
+            <div class="step">
+                <div class="letter-badge" style="background: linear-gradient(135deg, #3498DB, #3498DBaa); box-shadow: 0 4px 20px #3498DB66;">L</div>
+                <div class="connector" style="background: linear-gradient(90deg, #3498DB, transparent);"></div>
+                <div class="content-card" style="border-left-color: #3498DB;">
+                    <span class="step-icon">🖥️</span>
+                    <div>
+                        <div class="step-title" style="color: #3498DB;">Legacy Systems</div>
+                        <div class="step-desc">Assess SCADA, historians, integration complexity</div>
+                    </div>
+                </div>
+            </div>
+            <!-- L -->
+            <div class="step">
+                <div class="letter-badge" style="background: linear-gradient(135deg, #9B59B6, #9B59B6aa); box-shadow: 0 4px 20px #9B59B666;">L</div>
+                <div class="connector" style="background: linear-gradient(90deg, #9B59B6, transparent);"></div>
+                <div class="content-card" style="border-left-color: #9B59B6;">
+                    <span class="step-icon">📡</span>
+                    <div>
+                        <div class="step-title" style="color: #9B59B6;">Latency & Connectivity</div>
+                        <div class="step-desc">Edge vs. cloud deployment by location</div>
+                    </div>
+                </div>
+            </div>
+            <!-- B -->
+            <div class="step">
+                <div class="letter-badge" style="background: linear-gradient(135deg, #F39C12, #F39C12aa); box-shadow: 0 4px 20px #F39C1266;">B</div>
+                <div class="connector" style="background: linear-gradient(90deg, #F39C12, transparent);"></div>
+                <div class="content-card" style="border-left-color: #F39C12;">
+                    <span class="step-icon">💰</span>
+                    <div>
+                        <div class="step-title" style="color: #F39C12;">Business Case & ROI</div>
+                        <div class="step-desc">Rig economics: NPT, day rates, production</div>
+                    </div>
+                </div>
+            </div>
+            <!-- O -->
+            <div class="step">
+                <div class="letter-badge" style="background: linear-gradient(135deg, #1ABC9C, #1ABC9Caa); box-shadow: 0 4px 20px #1ABC9C66;">O</div>
+                <div class="connector" style="background: linear-gradient(90deg, #1ABC9C, transparent);"></div>
+                <div class="content-card" style="border-left-color: #1ABC9C;">
+                    <span class="step-icon">📊</span>
+                    <div>
+                        <div class="step-title" style="color: #1ABC9C;">Opportunity Matrix</div>
+                        <div class="step-desc">Prioritize with O&G-specific criteria</div>
+                    </div>
+                </div>
+            </div>
+            <!-- R -->
+            <div class="step">
+                <div class="letter-badge" style="background: linear-gradient(135deg, #E74C3C, #E74C3Caa); box-shadow: 0 4px 20px #E74C3C66;">R</div>
+                <div class="connector" style="background: linear-gradient(90deg, #E74C3C, transparent);"></div>
+                <div class="content-card" style="border-left-color: #E74C3C;">
+                    <span class="step-icon">🗺️</span>
+                    <div>
+                        <div class="step-title" style="color: #E74C3C;">Roadmap & Phasing</div>
+                        <div class="step-desc">12-18 month transformation plan</div>
+                    </div>
+                </div>
+            </div>
+            <!-- E -->
+            <div class="step">
+                <div class="letter-badge" style="background: linear-gradient(135deg, #2C3E50, #2C3E50aa); box-shadow: 0 4px 20px #2C3E5066;">E</div>
+                <div class="connector" style="background: linear-gradient(90deg, #2C3E50, transparent);"></div>
+                <div class="content-card" style="border-left-color: #2C3E50;">
+                    <span class="step-icon">🚀</span>
+                    <div>
+                        <div class="step-title" style="color: #8899aa;">Execution Readiness</div>
+                        <div class="step-desc">Organizational & field adoption assessment</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Different -->
+        <div class="why-different">
+            <h3 class="why-title">⚡ WHY THIS AUDIT IS DIFFERENT</h3>
+            <div class="why-item">
+                <span class="why-icon">📋</span>
+                <span>Built BY an Earth Scientist who's been on the rig AND in the boardroom</span>
+            </div>
+            <div class="why-item">
+                <span class="why-icon">💵</span>
+                <span>ROI calculated in rig day rates ($500K-$1M/day), not just labor hours</span>
+            </div>
+            <div class="why-item">
+                <span class="why-icon">🛡️</span>
+                <span>Every AI opportunity tagged with HSE classification</span>
+            </div>
+            <div class="why-item">
+                <span class="why-icon">🎯</span>
+                <span>Generic consultants can't read a well log — we speak your language</span>
+            </div>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="deliverables">
+            <h3 class="deliverables-title">AUDIT DELIVERABLES</h3>
+            <div class="deliverables-list">
+                <div class="deliverable-item">✓ Upstream Ops Canvas</div>
+                <div class="deliverable-item">✓ HSE Integration Assessment</div>
+                <div class="deliverable-item">✓ O&G ROI Model</div>
+                <div class="deliverable-item">✓ Prioritized Opportunity Matrix</div>
+                <div class="deliverable-item">✓ 12-18 Month Roadmap</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="powered-badge">
+                <div class="powered-inner">POWERED BY OILAUDIT™</div>
+            </div>
+            <p class="cta">Ready to transform your upstream operations?</p>
+            <p class="contact">discconsult.ai • linkedin.com/in/noelabdullahi</p>
+        </div>
+    </div>
+</body>
+</html>

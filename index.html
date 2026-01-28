@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Visualizer Skill | Disc Consult Team Resource</title>
+    <meta name="description" content="Transform complex concepts into clear visuals and animations. Internal skill guide for Disc Consult team.">
+    <style>
+        :root {
+            --primary: #E67E22;
+            --primary-dark: #D35400;
+            --secondary: #3498DB;
+            --success: #27AE60;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --card-bg: rgba(255,255,255,0.05);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-brand {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover { color: var(--primary); }
+        
+        /* Hero */
+        .hero {
+            padding: 120px 30px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(230, 126, 34, 0.2);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(230, 126, 34, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), #F39C12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 30px 60px;
+        }
+        
+        /* Section Styles */
+        section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .card p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        /* Mode Cards */
+        .mode-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .mode-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mode-number {
+            background: var(--primary);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        
+        /* Code Blocks */
+        .prompt-block {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .prompt-block pre {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #a5d6ff;
+            line-height: 1.5;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover { background: var(--primary-dark); }
+        .copy-btn.copied { background: var(--success); }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn:hover { border-color: var(--primary); color: #fff; }
+        .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        th {
+            background: rgba(230, 126, 34, 0.2);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        tr:hover { background: rgba(255,255,255,0.03); }
+        
+        /* Quick Reference */
+        .quick-ref {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .quick-ref-item {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .quick-ref-item strong {
+            color: var(--secondary);
+            font-size: 13px;
+        }
+        
+        .quick-ref-item p {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 32px; }
+            .hero { padding: 100px 20px 40px; }
+            .container { padding: 0 20px 40px; }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        section { animation: fadeIn 0.6s ease-out; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-brand">📊 Concept Visualizer</div>
+        <ul class="nav-links">
+            <li><a href="#modes">Modes</a></li>
+            <li><a href="#domains">Domains</a></li>
+            <li><a href="#animation">Animation</a></li>
+            <li><a href="#tools">Tools</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <span class="hero-badge">DISC CONSULT INTERNAL SKILL</span>
+        <h1>Concept Visualizer</h1>
+        <p>Transform complex ideas into clear visuals, infographics, and animations for Oil & Gas, AI/ML, Science, and NWN youth development content.</p>
+    </header>
+
+    <main class="container">
+        <!-- Quick Start -->
+        <section id="quickstart">
+            <h2 class="section-title">Quick Start</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🎬</div>
+                    <h3>YouTube → Infographic</h3>
+                    <p>Turn any tutorial video into visual notes using Gemini's video analysis + image generation.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📝</div>
+                    <h3>Text → Visual</h3>
+                    <p>Transform written explanations into diagrams, illustrations, and educational graphics.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎞️</div>
+                    <h3>Animated Explanations</h3>
+                    <p>Create motion sequences for processes, workflows, and state changes.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚖️</div>
+                    <h3>Concept Comparisons</h3>
+                    <p>Side-by-side visual breakdowns of competing approaches or technologies.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧭</div>
+                    <h3>NWN Content</h3>
+                    <p>Youth development visuals: motivational quotes, frameworks, networking tips, and event promos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Output Decision Guide -->
+        <section>
+            <h2 class="section-title">Choose Your Output</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Content Type</th>
+                            <th>Best Visual Format</th>
+                            <th>Recommended Tool</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Step-by-step process</td>
+                            <td>Animated flowchart or numbered infographic</td>
+                            <td>Gemini / Mermaid</td>
+                        </tr>
+                        <tr>
+                            <td>Comparison/contrast</td>
+                            <td>Side-by-side diagram or matrix</td>
+                            <td>React artifact</td>
+                        </tr>
+                        <tr>
+                            <td>System architecture</td>
+                            <td>Component diagram with connections</td>
+                            <td>Mermaid / Draw.io</td>
+                        </tr>
+                        <tr>
+                            <td>Timeline/sequence</td>
+                            <td>Animated sequence or horizontal flow</td>
+                            <td>Runway ML / Pika</td>
+                        </tr>
+                        <tr>
+                            <td>Physical process</td>
+                            <td>Cross-section animation or cutaway</td>
+                            <td>Midjourney + Runway</td>
+                        </tr>
+                        <tr>
+                            <td>Data relationships</td>
+                            <td>Network diagram or hierarchy tree</td>
+                            <td>React / D3.js</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Modes -->
+        <section id="modes">
+            <h2 class="section-title">Visualization Modes</h2>
+
+            <!-- Mode 1 -->
+            <div class="mode-card">
+                <h3><span class="mode-number">1</span> YouTube Video → Sketch Infographic</h3>
+                <p>Use Gemini to analyze YouTube videos and generate whiteboard-style visual notes.</p>
+                
+                <h4 style="margin-top: 20px; color: var(--primary);">Step 1: Extract Content</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Analyse this youtube video about [TOPIC]: [YOUTUBE_URL].
+Summarise this into direct, actionable steps to follow along.</pre>
+                </div>
+
+                <h4 style="margin-top: 20px; color: var(--primary);">Step 2: Generate Visual (Gemini → Tools → Create Images)</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Visualise the summary of these notes. Create a realistic photograph 
+of a dry-erase whiteboard with a light wooden frame. The content 
+should be presented as a hand-drawn sketchnote using 'graphic 
+recording' style. The layout should be in 9:16 format.
+
+Style & Layout Guidelines:
+- Medium: Whiteboard surface with dry-erase markers (not paper)
+- Colors: Black for outlines, boxes, and main text. Red, Blue, and 
+  Green for headers and specific accents
+- Structure: Place the title "[TITLE]" at the top in large, open 
+  lettering. Organize the notes into five distinct, numbered 
+  rectangular boxes arranged in a grid below the title
+- Visuals: Include relevant simple line-drawing doodles for each point
+- Typography: Text should be distinct, handwritten, all-caps printing, 
+  legible and organized
+- Environment: Include a used whiteboard eraser and a few colorful 
+  EXPO-style markers resting on the bottom wooden ledge of the frame</pre>
+                </div>
+            </div>
+
+            <!-- Mode 2 -->
+            <div class="mode-card">
+                <h3><span class="mode-number">2</span> Text/Concept → Static Visual</h3>
+                <p>Transform written explanations into professional diagrams and illustrations.</p>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('scientific')">Scientific</button>
+                    <button class="tab-btn" onclick="showTab('aiml')">AI/ML</button>
+                    <button class="tab-btn" onclick="showTab('oilgas')">Oil & Gas</button>
+                </div>
+
+                <div id="scientific" class="tab-content active">
+                    <div class="prompt-block">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        <pre>Create an educational infographic explaining [CONCEPT].
+
+Style: Clean, modern scientific illustration
+Layout: Vertical flow (9:16) or horizontal (16:9)
+Elements:
+- Central diagram showing the core mechanism
+- Labeled components with brief annotations
+- Color coding: [PRIMARY] for main elements, [SECONDARY] for supporting
+- Scale reference or real-world comparison where relevant
+- Simple icons representing key principles
+
+Make it suitable for: [undergraduate/professional/general audience]</pre>
+                    </div>
+                </div>
+
+                <div id="aiml" class="tab-content">
+                    <div class="prompt-block">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        <pre>Visualize [AI/ML CONCEPT] as a technical diagram.
+
+Include:
+- Data flow direction with arrows
+- Layer/component boxes with labels
+- Input → Processing → Output structure
+- Key parameters or variables annotated
+- Color scheme: Blues for data, Greens for processing, Orange for outputs
+
+Style: Technical but accessible, similar to research paper figures
+Audience: [technical/non-technical]</pre>
+                    </div>
+                </div>
+
+                <div id="oilgas" class="tab-content">
+                    <div class="prompt-block">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        <pre>Create a technical illustration of [O&G CONCEPT/PROCESS].
+
+Include:
+- Cross-section or cutaway view where applicable
+- Geological layers with accurate coloring (if subsurface)
+- Equipment/infrastructure with industry-standard symbols
+- Depth/pressure/temperature indicators if relevant
+- Safety-critical elements highlighted in red
+- Flow paths with directional arrows
+
+Style: Industry-standard technical diagram
+Reference: SPE/API visual conventions</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode 3 -->
+            <div class="mode-card">
+                <h3><span class="mode-number">3</span> Animated Explanations</h3>
+                <p>Create motion sequences for processes, state changes, and workflows.</p>
+
+                <h4 style="margin-top: 15px; color: var(--success);">When to Use Animation:</h4>
+                <div class="quick-ref">
+                    <div class="quick-ref-item">
+                        <strong>Sequential Processes</strong>
+                        <p>Drilling operations, neural network forward pass</p>
+                    </div>
+                    <div class="quick-ref-item">
+                        <strong>State Changes</strong>
+                        <p>Phase transitions, model training progress</p>
+                    </div>
+                    <div class="quick-ref-item">
+                        <strong>Flow Systems</strong>
+                        <p>Fluid dynamics, data pipelines</p>
+                    </div>
+                    <div class="quick-ref-item">
+                        <strong>Cyclical Processes</strong>
+                        <p>Carbon cycle, feedback loops</p>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 20px; color: var(--primary);">Animation Prompt Template</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create an animated explanation of [CONCEPT].
+
+Animation sequence:
+1. [STARTING STATE] - show initial conditions
+2. [TRANSITION 1] - [describe what changes]
+3. [TRANSITION 2] - [describe next change]
+4. [END STATE] - show final result
+
+Style: [Choose one]
+- Smooth motion graphics (modern, clean)
+- Hand-drawn animation style (approachable, educational)
+- Technical schematic animation (precise, engineering)
+
+Duration: [5-15 seconds per concept]
+Loop: [Yes/No]
+Labels: Appear as elements are introduced</pre>
+                </div>
+            </div>
+
+            <!-- Mode 4 -->
+            <div class="mode-card">
+                <h3><span class="mode-number">4</span> Concept Comparisons</h3>
+                <p>Create side-by-side visual breakdowns of competing approaches.</p>
+
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create a visual comparison of [CONCEPT A] vs [CONCEPT B].
+
+Format: Split-screen or matrix layout
+Include for each:
+- Visual representation/icon
+- 3-5 key characteristics
+- Best use cases
+- Limitations
+
+Highlight: Key differences with contrasting colors
+Common ground: Show in neutral center section</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Domain Specific Prompts -->
+        <section id="domains">
+            <h2 class="section-title">Domain-Specific Prompts</h2>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showDomainTab('domain-og')">🛢️ Oil & Gas</button>
+                <button class="tab-btn" onclick="showDomainTab('domain-ai')">🤖 AI/ML</button>
+                <button class="tab-btn" onclick="showDomainTab('domain-sci')">🔬 Science</button>
+                <button class="tab-btn" onclick="showDomainTab('domain-nwn')">🧭 NWN Content</button>
+            </div>
+
+            <!-- Oil & Gas -->
+            <div id="domain-og" class="tab-content active">
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Drilling Operations</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create a technical cross-section of [WELL TYPE: vertical/horizontal/directional] 
+drilling showing:
+- Surface equipment (derrick, mud system)
+- Casing strings with cement
+- Current drill bit position at [DEPTH]
+- Formation layers with lithology colors
+- Pressure gradients indicated
+- Mud weight window visualization
+Style: Industry technical illustration, SPE-standard symbols</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Reservoir Concepts</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Visualize [CONCEPT: porosity/permeability/saturation/drive mechanisms]:
+- Pore-scale view showing [fluid distribution]
+- Macro-scale reservoir cross-section
+- Arrows indicating flow direction
+- Color gradient showing [property] variation
+- Scale bar and legend
+Style: Petrophysics textbook illustration</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Well Control Animation</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Sequence: Kick detection and response
+1. Normal drilling (balanced pressures)
+2. Kick entry (gas bubble at bit)
+3. Detection (pit gain, flow increase)
+4. Shut-in (BOP closure)
+5. Circulation (weighted mud, gas migration)
+6. Kill (well under control)
+Show: Pressure gauges, fluid levels, barrier status
+Duration: 30 seconds, loopable</pre>
+                </div>
+            </div>
+
+            <!-- AI/ML -->
+            <div id="domain-ai" class="tab-content">
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Neural Network Architecture</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Diagram a [ARCHITECTURE: CNN/RNN/Transformer/GAN] showing:
+- Input layer with example data shape
+- Hidden layers with operation labels
+- Connections (dense=full lines, skip=dashed)
+- Activation functions noted
+- Output layer with prediction type
+- Parameter counts per layer
+Style: Technical ML paper figure</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Training Process Animation</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Animate the [PROCESS: gradient descent/backpropagation/attention]:
+Frame 1: Initial state with random weights
+Frame 2: Forward pass (data flowing right)
+Frame 3: Loss calculation (highlight error)
+Frame 4: Backward pass (gradients flowing left)
+Frame 5: Updated weights (thickness changes)
+Colors: Blue=activations, Red=gradients, Green=updates</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Data Pipeline</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Visualize an ML data pipeline:
+Raw Data → Preprocessing → Feature Engineering → 
+Train/Val/Test Split → Model Training → Evaluation → Deployment
+
+Show:
+- Data transformations at each step
+- Volume/shape changes
+- Quality checkpoints
+- Feedback loops for iteration
+Style: Modern tech infographic</pre>
+                </div>
+            </div>
+
+            <!-- Science -->
+            <div id="domain-sci" class="tab-content">
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Physical Processes</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Illustrate [PROCESS: heat transfer/fluid flow/electromagnetic]:
+- System boundary clearly defined
+- Energy/mass flows with arrows
+- Governing equations overlaid
+- Boundary conditions labeled
+- Steady-state vs transient indication
+Style: Engineering textbook figure</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Chemical Reactions</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Visualize [REACTION/PROCESS]:
+- Molecular structures (reactants → products)
+- Energy diagram (activation energy, ΔH)
+- Catalyst role if applicable
+- Rate-determining step highlighted
+- Industrial application context
+Style: Chemistry illustration, ball-and-stick or space-filling</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">Phase Transition Animation</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Sequence: [Solid → Liquid → Gas] transition
+1. Crystalline structure (ordered molecules)
+2. Heat addition (vibration increases)
+3. Melting point (structure breaks)
+4. Liquid state (random but dense)
+5. Boiling point (molecules escape)
+6. Gas state (dispersed, fast-moving)
+Show: Temperature scale, energy input, molecular motion</pre>
+                </div>
+            </div>
+
+            <!-- NWN Content Creators -->
+            <div id="domain-nwn" class="tab-content">
+                <div style="background: rgba(155, 89, 182, 0.1); border-radius: 12px; padding: 20px; margin-bottom: 25px; border: 1px solid rgba(155, 89, 182, 0.3);">
+                    <h4 style="color: #9B59B6; margin: 0 0 10px 0;">🧭 Navigating With Noel</h4>
+                    <p style="font-size: 14px; color: var(--gray); margin: 0;">Prompts for youth development content: learning, networking, accountability, and personal growth visuals.</p>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">📸 Motivational Quote Graphics</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create a motivational quote graphic for social media.
+
+Quote: "[YOUR QUOTE HERE]"
+Attribution: "— Navigating With Noel"
+
+Style: Modern, clean, inspirational
+Layout: Square (1:1) for Instagram feed
+Elements:
+- Bold, readable typography for the quote
+- Subtle gradient background (deep purple to navy blue)
+- Compass or navigation icon subtly incorporated
+- Clean white or gold accent text
+- Space at bottom for NWN branding
+
+Mood: Empowering, hopeful, action-oriented
+Audience: Young professionals ages 18-30</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">📊 Framework/Principle Infographics</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create an infographic explaining [PRINCIPLE/FRAMEWORK].
+
+Title: "[TITLE]"
+Key Points:
+1. [Point 1]
+2. [Point 2]
+3. [Point 3]
+4. [Point 4]
+5. [Point 5]
+
+Style: Clean, modern, youth-friendly
+Layout: Vertical carousel slides (1080x1350) or single 9:16
+Color Palette: Deep purple, navy blue, white, gold accents
+Elements:
+- Numbered steps with icons
+- Simple illustrations for each point
+- Progress pathway visual (journey metaphor)
+- NWN compass logo watermark
+- Swipe indicator for carousels
+
+Typography: Bold headers, readable body text
+Tone: Encouraging, practical, actionable</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">🎯 Goal-Setting & Accountability Visuals</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create a goal-setting visual for [TOPIC: career/education/personal growth].
+
+Theme: [e.g., "90-Day Challenge", "Weekly Wins", "Level Up"]
+Structure:
+- Clear milestone markers
+- Progress tracker visual
+- Celebration points highlighted
+- Space for personal reflection
+
+Style: Gamified, achievement-based aesthetic
+Colors: Purple gradient with gold achievement badges
+Elements:
+- Mountain/journey metaphor OR level-up gaming style
+- Checkpoint flags or badges
+- "You Are Here" marker
+- Destination/goal visualization
+
+Format: Instagram Story (9:16) or carousel
+Tone: Motivating without being preachy</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">🤝 Networking Tips Graphics</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create a networking tips graphic for young professionals.
+
+Topic: "[SPECIFIC TIP: e.g., How to Follow Up After a Conference]"
+Key Steps:
+1. [Step 1]
+2. [Step 2]
+3. [Step 3]
+
+Style: Professional but approachable
+Layout: Carousel format (3-5 slides)
+Elements:
+- Slide 1: Hook/problem statement with bold text
+- Slides 2-4: One tip per slide with illustration
+- Final slide: CTA + NWN branding
+
+Visuals: 
+- Diverse young professionals illustrated
+- Connection/network node imagery
+- Handshake or conversation icons
+- LinkedIn-style professional aesthetic
+
+Colors: Navy, purple, white, subtle gold
+Format: 1080x1350 (Instagram carousel)</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">📚 Learning Journey Animations</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create an animated learning journey for [TOPIC/SKILL].
+
+Concept: From [STARTING POINT] to [END GOAL]
+
+Animation Sequence:
+1. Starting point - show the challenge/gap
+2. First step - initial learning/action
+3. Growth moment - skills developing
+4. Obstacle - setback or challenge
+5. Breakthrough - overcoming with support
+6. Achievement - reaching the goal
+
+Style: 
+- Smooth 2D animation
+- Character going on journey (diverse representation)
+- Path/road metaphor with milestones
+- Encouraging visual progression
+
+Duration: 15-30 seconds
+Loop: Yes, seamless
+Colors: NWN purple/navy palette with warm highlights
+Audio suggestion: Uplifting, building momentum
+
+Format: Instagram Reel / TikTok (9:16)</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">💡 "Did You Know" Educational Posts</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create a "Did You Know" educational graphic.
+
+Fact/Insight: "[YOUR FACT OR STATISTIC]"
+Context: [Brief explanation of why this matters]
+Action Step: [What the reader should do with this info]
+
+Style: Eye-catching, shareable, informative
+Layout: Single image or 2-slide carousel
+Elements:
+- Large "Did You Know?" or "💡" header
+- Bold statistic or fact highlighted
+- Supporting visual/icon
+- Source citation (small, bottom)
+- "Save this!" or "Share with a friend" CTA
+
+Colors: High contrast - dark background with bright text
+Format: Square (1:1) for maximum reach
+Tone: Surprising, valuable, conversation-starting</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">🏆 Success Story Highlight</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create a success story highlight graphic.
+
+Person: [Name or "NWN Community Member"]
+Achievement: [What they accomplished]
+Journey: [Brief before → after]
+Key Lesson: [Takeaway for the audience]
+
+Style: Testimonial/feature style
+Layout: Instagram Story or carousel
+Elements:
+- Photo placeholder (silhouette if no photo)
+- Quote from the person
+- Before/after or journey timeline
+- Achievement badge or celebration graphic
+- "This could be you" inspiration CTA
+
+Colors: Warm, celebratory - gold accents prominent
+Format: 9:16 (Story) or 1080x1350 (Feed)
+Tone: Celebratory, relatable, inspiring</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">📅 Event/Workshop Promo</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create an event promotional graphic.
+
+Event: [EVENT NAME]
+Date: [DATE & TIME]
+Topic: [WHAT ATTENDEES WILL LEARN]
+Host: Navigating With Noel
+
+Style: Professional event flyer, digital-first
+Layout: Square (feed) + Story version (9:16)
+Elements:
+- Bold event title
+- Date/time prominently displayed
+- 3 key takeaways or benefits (bullet points)
+- Speaker/host photo placeholder
+- "Register Now" or "Save Your Spot" CTA
+- NWN branding + compass logo
+
+Colors: NWN purple/navy with urgency accent (orange or gold)
+Mood: Exciting, valuable, don't-miss-this
+Include: Countdown sticker placeholder for Stories</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">🎬 Text-to-Video Reel Concept</h4>
+                <div class="prompt-block">
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                    <pre>Create a video concept for this post:
+
+Original Text: "[PASTE YOUR TEXT POST HERE]"
+
+Convert to visual sequence:
+1. Hook (0-3 sec): [Attention-grabbing visual/text]
+2. Problem (3-7 sec): [Relatable struggle visualization]  
+3. Solution (7-15 sec): [Your advice animated]
+4. Proof (15-20 sec): [Example or result shown]
+5. CTA (20-25 sec): [Follow/save/share prompt]
+
+Style: Fast-paced, text-on-screen, b-roll suggestions
+Transitions: Smooth zooms, cuts on beat
+Text Animation: Pop-in, typewriter, or slide
+Music Mood: [Motivational/Chill/Energetic]
+
+Output: Shot-by-shot storyboard with:
+- Visual description for each scene
+- On-screen text
+- Timing
+- Suggested stock footage or animation style</pre>
+                </div>
+
+                <h4 style="color: var(--primary); margin: 20px 0 10px;">🧭 NWN Brand Style Guide (Reference)</h4>
+                <div style="background: rgba(0,0,0,0.2); border-radius: 10px; padding: 20px; margin-top: 15px;">
+                    <p style="color: var(--gray); font-size: 13px; margin-bottom: 15px;"><strong>Use these specs for brand consistency:</strong></p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                        <div>
+                            <strong style="color: #9B59B6;">Primary Colors</strong>
+                            <p style="font-size: 12px; color: var(--gray);">Deep Purple #9B59B6<br>Navy Blue #1a1a2e<br>Gold Accent #F39C12</p>
+                        </div>
+                        <div>
+                            <strong style="color: #9B59B6;">Typography</strong>
+                            <p style="font-size: 12px; color: var(--gray);">Headers: Bold Sans-Serif<br>Body: Clean, readable<br>Quotes: Italic accent</p>
+                        </div>
+                        <div>
+                            <strong style="color: #9B59B6;">Imagery</strong>
+                            <p style="font-size: 12px; color: var(--gray);">Compass motifs<br>Journey/path metaphors<br>Diverse young professionals</p>
+                        </div>
+                        <div>
+                            <strong style="color: #9B59B6;">Tone</strong>
+                            <p style="font-size: 12px; color: var(--gray);">Empowering, not preachy<br>Practical & actionable<br>Peer-to-peer feel</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animation Section -->
+        <section id="animation">
+            <h2 class="section-title">Animation Tools & Specs</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tool</th>
+                            <th>Best For</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Gemini (Create Images)</td>
+                            <td>Sketch infographics, static visuals</td>
+                            <td>PNG/JPG</td>
+                        </tr>
+                        <tr>
+                            <td>Runway ML</td>
+                            <td>Video/animation generation from images</td>
+                            <td>MP4</td>
+                        </tr>
+                        <tr>
+                            <td>Pika Labs</td>
+                            <td>Quick concept animations</td>
+                            <td>MP4/GIF</td>
+                        </tr>
+                        <tr>
+                            <td>Midjourney</td>
+                            <td>High-quality technical illustrations</td>
+                            <td>PNG</td>
+                        </tr>
+                        <tr>
+                            <td>Claude + React</td>
+                            <td>Interactive diagrams, data viz</td>
+                            <td>HTML/JSX</td>
+                        </tr>
+                        <tr>
+                            <td>Mermaid Diagrams</td>
+                            <td>Flowcharts, sequence diagrams</td>
+                            <td>SVG</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 style="color: var(--primary); margin: 30px 0 15px;">Output Specifications</h4>
+            <div class="quick-ref">
+                <div class="quick-ref-item">
+                    <strong>Instagram/TikTok</strong>
+                    <p>9:16 @ 1080x1920</p>
+                </div>
+                <div class="quick-ref-item">
+                    <strong>LinkedIn/Twitter</strong>
+                    <p>16:9 @ 1920x1080</p>
+                </div>
+                <div class="quick-ref-item">
+                    <strong>Square Post</strong>
+                    <p>1:1 @ 1080x1080</p>
+                </div>
+                <div class="quick-ref-item">
+                    <strong>Presentation</strong>
+                    <p>16:9 @ 1920x1080</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Reference -->
+        <section id="tools">
+            <h2 class="section-title">Quick Prompt Modifiers</h2>
+            <p style="color: var(--gray); margin-bottom: 20px;">Add these keywords to any prompt to adjust the output style:</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>"annotated"</h3>
+                    <p>Adds labels, callouts, and explanatory text</p>
+                </div>
+                <div class="card">
+                    <h3>"minimalist"</h3>
+                    <p>Reduces visual complexity, clean lines</p>
+                </div>
+                <div class="card">
+                    <h3>"textbook style"</h3>
+                    <p>Academic, formal appearance</p>
+                </div>
+                <div class="card">
+                    <h3>"infographic style"</h3>
+                    <p>Bold, shareable, high contrast</p>
+                </div>
+                <div class="card">
+                    <h3>"blueprint style"</h3>
+                    <p>Technical, precise, engineering look</p>
+                </div>
+                <div class="card">
+                    <h3>"cutaway view"</h3>
+                    <p>Reveals internal structure</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Concept Visualizer Skill v1.0 | <a href="https://discconsult.ai">Disc Consult</a></p>
+        <p style="margin-top: 10px; font-size: 12px;">Built for the Disc Consult team. Questions? Reach out on Slack.</p>
+    </footer>
+
+    <script>
+        // Copy prompt functionality
+        function copyPrompt(btn) {
+            const pre = btn.parentElement.querySelector('pre');
+            navigator.clipboard.writeText(pre.textContent).then(() => {
+                btn.textContent = '✓ Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Tab functionality for Mode 2
+        function showTab(tabId) {
+            document.querySelectorAll('#scientific, #aiml, #oilgas').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update tab buttons
+            const tabs = document.querySelectorAll('.mode-card:nth-child(2) .tab-btn');
+            tabs.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Tab functionality for Domains
+        function showDomainTab(tabId) {
+            document.querySelectorAll('#domain-og, #domain-ai, #domain-sci, #domain-nwn').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update tab buttons in domains section
+            const section = document.getElementById('domains');
+            section.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
